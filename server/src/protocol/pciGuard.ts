@@ -19,7 +19,7 @@ const ALLOWED_HANDOFF_KEYS = new Set([
   'region'
 ]);
 
-const CARD_CANDIDATE_RE = /(?<!\d)(?:\d[ -]?){13,19}(?!\d)/g;
+const CARD_CANDIDATE_RE = /(?<!\d)\d(?:[ -]?\d){12,18}(?!\d)/g;
 const CVV_RE = /\b(?:cvv2?|cvc2?|cid|security\s*code)\s*(?:is\s*)?[:=#-]?\s*\d{3,4}\b/gi;
 const EXPIRY_RE = /\b(?:exp(?:iry|iration)?|valid\s*thru)\s*[:=#-]?\s*(?:0[1-9]|1[0-2])\s*[\/\-]\s*(?:\d{2}|\d{4})\b/gi;
 const TWILIO_SID_RE = /\b(?:AC|SK)[0-9a-fA-F]{32}\b/g;
