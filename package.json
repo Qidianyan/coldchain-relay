@@ -1,0 +1,17 @@
+{
+  "name": "coldchain-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sub-400ms Deterministic Biopharma Cold-Chain Excursion Voice Dispatch & DTMF Verification Hotline powered by Twilio ConversationRelay",
+  "license": "MIT",
+  "scripts": {
+    "build:server": "npm --prefix server run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "build": "npm run build:server && npm run build:frontend",
+    "test": "UV_THREADPOOL_SIZE=2 npm --prefix server run test",
+    "test:stress": "UV_THREADPOOL_SIZE=2 npm --prefix server run test:stress",
+    "start": "UV_THREADPOOL_SIZE=2 node server/dist/index.js",
+    "dev:server": "UV_THREADPOOL_SIZE=2 npm --prefix server run dev",
+    "dev:frontend": "npm --prefix frontend run dev"
+  }
+}

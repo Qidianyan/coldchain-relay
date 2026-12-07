@@ -1,0 +1,39 @@
+# Render Blueprint for ColdChainRelay (Twilio Voice AI Hackathon)
+# Provides automatic public HTTPS (/twiml, /twiml/action, /healthz) and WSS (/ws) TLS
+# in Render Singapore region with zero ngrok hacks required.
+
+services:
+  - type: web
+    name: coldchain-relay
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: UV_THREADPOOL_SIZE
+        value: "2"
+      - key: SQLITE_DB_PATH
+        value: /app/data/coldchain.db
+      - key: LLM_PROVIDER
+        value: deterministic
+      - key: ENFORCE_TWILIO_SIGNATURE
+        value: "false"
+      - key: TWILIO_SEND_LIVE_SMS
+        value: "false"
+      - key: TWILIO_FROM_NUMBER
+        value: "+6569990400"
+      - key: TWILIO_QA_SUPERVISOR_NUMBER
+        value: "+6569990911"
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
